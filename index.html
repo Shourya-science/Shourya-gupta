@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shourya Gupta — Polymer Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-mid: #0F6E56;
+    --teal-dark: #085041;
+    --gray-100: #f9f8f6;
+    --gray-200: #f1efea;
+    --gray-400: #c8c5bc;
+    --gray-600: #7a7870;
+    --gray-900: #1c1b19;
+    --text: #1c1b19;
+    --text-muted: #6b6963;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 56px;
+  }
+
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 2.5rem 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 4rem;
+  }
+
+  .hero-text { flex: 1; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 6px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--teal-mid); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 10px 22px;
+    border-radius: 6px;
+    border: 1px solid var(--gray-400);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero-visual {
+    flex-shrink: 0;
+    width: 260px;
+  }
+
+  .stats-box {
+    background: var(--gray-100);
+    border-radius: 16px;
+    padding: 2rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .stat-item { display: flex; flex-direction: column; gap: 2px; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .stat-divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 2.5rem;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-body {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .about-body p + p { margin-top: 1rem; }
+
+  .interests-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .interest-tag {
+    font-size: 12px;
+    color: var(--teal-mid);
+    background: var(--teal-light);
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .about-sidebar-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .about-sidebar-label:first-child { margin-top: 0; }
+
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .contact-list li { display: flex; align-items: center; gap: 10px; }
+
+  .contact-list a {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .contact-list a:hover { text-decoration: underline; }
+
+  .contact-list span { font-size: 14px; color: var(--text-muted); }
+
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+
+  /* RESEARCH */
+  .research-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .research-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .research-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 4px 20px rgba(29,158,117,0.08);
+  }
+
+  .research-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+
+  .badge-ongoing {
+    background: #FEF3C7;
+    color: #92400E;
+  }
+
+  .badge-completed {
+    background: var(--gray-200);
+    color: var(--text-muted);
+  }
+
+  .badge-hackathon {
+    background: #EDE9FE;
+    color: #5B21B6;
+  }
+
+  .research-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .research-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .research-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .research-points li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .research-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--gray-100);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .edu-institute {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-degree {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-cgpa {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .edu-cgpa-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .edu-detail {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .semester-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 1.5rem;
+  }
+
+  .semester-table th {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    background: var(--gray-100);
+    text-align: left;
+  }
+
+  .semester-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .semester-table td.sgpa { font-weight: 500; color: var(--teal); }
+
+  /* AWARDS */
+  .awards-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+
+  .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .award-item:hover { border-color: var(--teal); }
+
+  .award-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .award-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .award-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .skill-card {
+    background: var(--gray-100);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .skill-category {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .skill-tag {
+    font-size: 12px;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray-100);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2.5rem;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .footer-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--teal); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero { flex-direction: column; padding: 90px 1.25rem 50px; gap: 2.5rem; }
+    .hero-visual { width: 100%; }
+    .stats-box { grid-template-columns: 1fr 1fr; }
+    section { padding: 60px 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-name">Shourya Gupta</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">ICT Mumbai · Polymer Engineering</span>
+    <h1>Shourya<br>Gupta — <em>Materials</em><br>Scientist</h1>
+    <p class="hero-desc">
+      Undergraduate researcher specialising in bio-based adhesive systems, optical polymer formulations, and advanced material characterisation at the Institute of Chemical Technology, Mumbai.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:23pols.gupta@ug.ictmumbai.edu.in" class="btn-primary">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4V4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        Get in touch
+      </a>
+      <a href="https://www.linkedin.com/in/shourya-gupta-6310973a6" target="_blank" rel="noopener" class="btn-outline">
+        LinkedIn ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="stats-box">
+      <div class="stat-item">
+        <span class="stat-number">9.65</span>
+        <span class="stat-label">CGPA / 10</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">9.91</span>
+        <span class="stat-label">Sem V SGPA</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">1st</span>
+        <span class="stat-label">International Conference</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">3+</span>
+        <span class="stat-label">Research Projects</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-eyebrow">Background</p>
+  <h2 class="section-title">About me</h2>
+
+  <div class="about-grid">
+    <div>
+      <div class="about-body">
+        <p>I'm an aspiring Polymer Engineering undergraduate at ICT Mumbai, where I pursue a B.Tech with Honours alongside a Multidisciplinary Minor in Materials Science. My academic journey has been driven by a fascination with how molecular architecture translates into macroscopic performance.</p>
+        <p>My current research focuses on bio-based, UV-curable pressure-sensitive adhesives with ultra-high optical clarity — work that sits at the intersection of green chemistry, photopolymerisation, and functional coatings. I also previously explored photoelectrocatalysis for hydrogen production with the Department of Physics.</p>
+        <p>Beyond the lab, I coordinate Vortex, ICT's technical festival, and contribute to community development through NGO work with the GJK Foundation.</p>
+      </div>
+
+      <p class="about-sidebar-label" style="margin-top:2rem;">Research interests</p>
+      <div class="interests-grid">
+        <span class="interest-tag">Polymer synthesis</span>
+        <span class="interest-tag">Pressure-sensitive adhesives</span>
+        <span class="interest-tag">Optical clarity</span>
+        <span class="interest-tag">Nanophysics</span>
+        <span class="interest-tag">Nanomaterial synthesis</span>
+        <span class="interest-tag">Solid state physics</span>
+        <span class="interest-tag">Sustainable polymers</span>
+        <span class="interest-tag">Template polymerization</span>
+        <span class="interest-tag">Hyperbranched structures</span>
+        <span class="interest-tag">Energy materials</span>
+        <span class="interest-tag">Advanced functional materials</span>
+      </div>
+    </div>
+
+    <div id="contact">
+      <p class="about-sidebar-label">Contact & links</p>
+      <ul class="contact-list">
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16v16H4V4z"/><path d="M22 6l-10 7L2 6"/></svg>
+          </div>
+          <a href="mailto:23pols.gupta@ug.ictmumbai.edu.in">23pols.gupta@ug.ictmumbai.edu.in</a>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.17 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+          </div>
+          <span>+91 86040 42515</span>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <a href="https://www.linkedin.com/in/shourya-gupta-6310973a6" target="_blank" rel="noopener">LinkedIn profile</a>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span>Matunga, Mumbai, Maharashtra</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- RESEARCH -->
+<section id="research">
+  <p class="section-eyebrow">Research experience</p>
+  <h2 class="section-title">Projects</h2>
+
+  <div class="research-list">
+
+    <div class="research-card">
+      <span class="research-badge badge-ongoing">Ongoing · 2025–present</span>
+      <div class="research-title">Bio-based UV-curable Pressure-Sensitive Adhesive with Optical Clarity</div>
+      <div class="research-meta">Undergraduate Research Intern · DPSE, ICT Mumbai · Supervisor: Prof. Dr. S.T. Mhaske</div>
+      <ul class="research-points">
+        <li>Developed a novel bio-based pressure-sensitive adhesive (PSA) characterised by ultra-high optical clarity, suitable for use in optical systems and displays.</li>
+        <li>Formulated a UV-curable adhesive system enabling simple, rapid curing with no thermal post-cure requirement and low VOC chemistry.</li>
+      </ul>
+    </div>
+
+    <div class="research-card">
+      <span class="research-badge badge-completed">Completed · 2023–2024</span>
+      <div class="research-title">Photoelectrocatalysis of Water for Hydrogen Production</div>
+      <div class="research-meta">Undergraduate Research Intern · Department of Physics, ICT Mumbai · Supervisor: Prof. Archana Kalekar</div>
+      <ul class="research-points">
+        <li>Conducted experimental research on photoelectrocatalytic water splitting for green hydrogen production, exploring photocatalyst materials and electrode architectures.</li>
+      </ul>
+    </div>
+
+    <div class="research-card">
+      <span class="research-badge badge-hackathon">Hackathon · 2024</span>
+      <div class="research-title">Hydrogen-Resistant Polymeric Coatings</div>
+      <div class="research-meta">Independent project</div>
+      <ul class="research-points">
+        <li>Engineered a hydrogen-resistant polymeric coating to enhance the storage capacity of hydrogen tanks.</li>
+        <li>Focused on material selection and coating performance optimisation to mitigate hydrogen embrittlement effects.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-eyebrow">Academic record</p>
+  <h2 class="section-title">Education</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-institute">Institute of Chemical Technology (ICT), Mumbai</div>
+      <div class="edu-degree">B.Tech, Polymer Engineering & Technology · 2023–present<br>MDM Minor in Materials Science · B.Tech with Honours</div>
+      <div class="edu-cgpa">9.65<span style="font-size:1rem; color:var(--text-muted);">/10</span></div>
+      <div class="edu-cgpa-label">Cumulative GPA</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-institute">Barrow's Blue Bells School, Bahraich, U.P.</div>
+      <div class="edu-degree">ICSE Class 10th &amp; ISC Class 12th</div>
+      <div style="display:flex; gap:1.5rem; margin-top:0.75rem;">
+        <div>
+          <div class="edu-cgpa" style="font-size:1.6rem;">92%</div>
+          <div class="edu-cgpa-label">Class 10 (ICSE)</div>
+        </div>
+        <div>
+          <div class="edu-cgpa" style="font-size:1.6rem;">91%</div>
+          <div class="edu-cgpa-label">Class 12 (ISC)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="semester-table">
+    <thead>
+      <tr>
+        <th>Semester</th>
+        <th>Year</th>
+        <th>SGPA</th>
+        <th>CGPA</th>
+        <th>Semester</th>
+        <th>Year</th>
+        <th>SGPA</th>
+        <th>CGPA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>I</td><td>2024</td><td class="sgpa">8.95</td><td>8.95</td>
+        <td>V</td><td>2026</td><td class="sgpa">9.91</td><td>9.65</td>
+      </tr>
+      <tr>
+        <td>II</td><td>2024</td><td class="sgpa">9.82</td><td>9.39</td>
+        <td>VI</td><td>—</td><td>—</td><td>—</td>
+      </tr>
+      <tr>
+        <td>III</td><td>2025</td><td class="sgpa">9.82</td><td>9.53</td>
+        <td>VII</td><td>—</td><td>—</td><td>—</td>
+      </tr>
+      <tr>
+        <td>IV</td><td>2025</td><td class="sgpa">9.70</td><td>9.57</td>
+        <td>VIII</td><td>—</td><td>—</td><td>—</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="section-divider">
+
+<!-- AWARDS -->
+<section id="awards">
+  <p class="section-eyebrow">Recognition</p>
+  <h2 class="section-title">Awards & achievements</h2>
+
+  <ul class="awards-list">
+    <li class="award-item">
+      <div class="award-icon">🥇</div>
+      <div>
+        <div class="award-name">1st Place — Industry Defined Problem</div>
+        <div class="award-desc">International Conference: Advances in Polymers & Coatings — Rangotsav 2026</div>
+      </div>
+    </li>
+    <li class="award-item">
+      <div class="award-icon">🏅</div>
+      <div>
+        <div class="award-name">M.V. Joshi Platinum Jubilee Endowment Award</div>
+        <div class="award-desc">ICT Mumbai — Awarded for securing the highest marks</div>
+      </div>
+    </li>
+    <li class="award-item">
+      <div class="award-icon">🏅</div>
+      <div>
+        <div class="award-name">Dr. Balwant Joshi Award</div>
+        <div class="award-desc">ICT Mumbai — Awarded for meritorious academic performance</div>
+      </div>
+    </li>
+    <li class="award-item">
+      <div class="award-icon">⭐</div>
+      <div>
+        <div class="award-name">Academic Excellence Award</div>
+        <div class="award-desc">ICT Mumbai</div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-eyebrow">Capabilities</p>
+  <h2 class="section-title">Technical skills</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-category">Instrumentation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">DSC</span>
+        <span class="skill-tag">FTIR</span>
+        <span class="skill-tag">XRD</span>
+        <span class="skill-tag">UTM</span>
+        <span class="skill-tag">UV-vis Spectroscopy</span>
+        <span class="skill-tag">Optical Polarising Microscopy</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Processing</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Extrusion</span>
+        <span class="skill-tag">Injection Moulding</span>
+        <span class="skill-tag">Compounding</span>
+        <span class="skill-tag">Blown Film Extrusion</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Software</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">ChemDraw</span>
+        <span class="skill-tag">MestReNova</span>
+        <span class="skill-tag">Origin</span>
+        <span class="skill-tag">Fullprof</span>
+        <span class="skill-tag">Vesta</span>
+        <span class="skill-tag">MS Excel</span>
+        <span class="skill-tag">MS PowerPoint</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Soft skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Analytical thinking</span>
+        <span class="skill-tag">Problem-solving</span>
+        <span class="skill-tag">Team collaboration</span>
+        <span class="skill-tag">Leadership</span>
+        <span class="skill-tag">Continuous learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- LEADERSHIP -->
+<section>
+  <p class="section-eyebrow">Beyond the lab</p>
+  <h2 class="section-title">Leadership & activities</h2>
+  <div class="awards-list">
+    <li class="award-item" style="list-style:none;">
+      <div class="award-icon">🎯</div>
+      <div>
+        <div class="award-name">Coordinator — Vortex, ICT Technical Fest</div>
+        <div class="award-desc">Organising and leading one of ICT Mumbai's flagship technical events.</div>
+      </div>
+    </li>
+    <li class="award-item" style="list-style:none;">
+      <div class="award-icon">🌱</div>
+      <div>
+        <div class="award-name">Intern — GJK Foundation (NGO)</div>
+        <div class="award-desc">Participated in community development programmes focused on education, maternal health, and hygiene awareness.</div>
+      </div>
+    </li>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Shourya Gupta</div>
+  <div class="footer-sub">B.Tech Polymer Engineering · ICT Mumbai · CGPA 9.65</div>
+  <ul class="footer-links">
+    <li><a href="mailto:23pols.gupta@ug.ictmumbai.edu.in">Email</a></li>
+    <li><a href="tel:+918604042515">Phone</a></li>
+    <li><a href="https://www.linkedin.com/in/shourya-gupta-6310973a6" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Shourya Gupta · Institute of Chemical Technology, Mumbai</div>
+</footer>
+
+</body>
+</html>
